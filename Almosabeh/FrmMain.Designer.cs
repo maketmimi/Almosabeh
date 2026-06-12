@@ -37,6 +37,7 @@
             this.NudReminderIntervel = new System.Windows.Forms.NumericUpDown();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.NiTrayIcon = new System.Windows.Forms.NotifyIcon(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.NudReminderIntervel)).BeginInit();
             this.SuspendLayout();
             // 
@@ -78,10 +79,10 @@
             // 
             // NiTasbeehNotification
             // 
+            this.NiTasbeehNotification.BalloonTipTitle = "تذكير";
             this.NiTasbeehNotification.Icon = ((System.Drawing.Icon)(resources.GetObject("NiTasbeehNotification.Icon")));
-            this.NiTasbeehNotification.Visible = true;
-            this.NiTasbeehNotification.BalloonTipClicked += new System.EventHandler(this.NiTasbeehNotification_BalloonTipClicked);
-            this.NiTasbeehNotification.Click += new System.EventHandler(this.NiTasbeehNotification_BalloonTipClicked);
+            this.NiTasbeehNotification.BalloonTipClicked += new System.EventHandler(this.ShowApp);
+            this.NiTasbeehNotification.BalloonTipClosed += new System.EventHandler(this.NiTasbeehNotification_BalloonTipClosed);
             // 
             // NudReminderIntervel
             // 
@@ -135,6 +136,13 @@
             this.label3.TabIndex = 3;
             this.label3.Text = "دقيقة";
             // 
+            // NiTrayIcon
+            // 
+            this.NiTrayIcon.Icon = ((System.Drawing.Icon)(resources.GetObject("NiTrayIcon.Icon")));
+            this.NiTrayIcon.Text = "برنامج المسبّح";
+            this.NiTrayIcon.Visible = true;
+            this.NiTrayIcon.Click += new System.EventHandler(this.ShowApp);
+            // 
             // FrmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -155,6 +163,7 @@
             this.RightToLeftLayout = true;
             this.Text = "المسبّح";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmMain_FormClosing);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.FrmMain_FormClosed);
             ((System.ComponentModel.ISupportInitialize)(this.NudReminderIntervel)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -170,6 +179,7 @@
         private System.Windows.Forms.NumericUpDown NudReminderIntervel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.NotifyIcon NiTrayIcon;
     }
 }
 
